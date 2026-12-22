@@ -1,49 +1,25 @@
 @extends('layouts.auth')
 
-@section('login')
-<div class="login-box">
-    
-    <!-- /.login-logo -->
-    <div class="login-box-body">
-        <div class="login-logo">
-            <a href="{{ url('/')}}">Toko <b>Marsinondang</b></a>
-                <!-- <img > -->
+@section('title', 'Masuk')
+
+@section('content')
+    <form class="card space-y-4 p-6" method="post" action="{{ route('login') }}">
+        @csrf
+        <div class="space-y-1">
+            <h1 class="text-xl font-semibold">Masuk</h1>
+            <p class="text-muted-foreground">Gunakan akun yang dibuatkan admin toko.</p>
         </div>
-
-        <form action="{{ route('login') }}" method="post">
-            @csrf
-            <div class="form-group has-feedback @error('email') has-error @enderror">
-                <input type="email" name="email" class="form-control" placeholder="Email" required value="{{ old('email') }}">
-                <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
-                @error('email')
-                <span class="help-block">"{{ $message }}"</span>
-                @enderror
-            </div>
-            <div class="form-group has-feedback @error('password') has-error @enderror">
-                <input type="password" name="password" class="form-control" placeholder="Password" required>
-                <span class="glyphicon glyphicon-lock form-control-feedback"></span>
-                @error('password')
-                <span class="help-block">"{{ $message }}"</span>
-                @enderror
-            </div>
-            <div class="row">
-                <div class="col-xs-8">
-                    <div class="checkbox icheck">
-                        <label>
-                            <input type="checkbox"> Remember Me
-                        </label>
-                    </div>
-                </div>
-                <!-- /.col -->
-                <div class="col-xs-4">
-                    <button type="submit" class="btn btn-primary btn-block btn-flat">Sign In</button>
-                </div>
-                <!-- /.col -->
-            </div>
-        </form>
-    </div>
-    <!-- /.login-box-body -->
-</div>
-<!-- /.login-box -->
-
+        <div class="space-y-2">
+            <label class="label" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus>
+            @error('email')<p class="text-xs text-destructive">{{ $message }}</p>@enderror
+        </div>
+        <div class="space-y-2">
+            <label class="label" for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+            @error('password')<p class="text-xs text-destructive">{{ $message }}</p>@enderror
+        </div>
+        <label class="flex items-center gap-2"><input class="size-4 accent-primary" type="checkbox" name="remember"> Ingat saya</label>
+        <button class="btn-primary w-full">Masuk</button>
+    </form>
 @endsection

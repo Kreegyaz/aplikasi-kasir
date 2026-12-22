@@ -1,26 +1,48 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\PembelianController;
+use App\Http\Controllers\PengeluaranController;
+use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('login'));
+Route::redirect('/', '/dashboard');
 
-Route::get('/dashboard', function () {
-    return view('home');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::group(['middleware' => 'auth'], function () {
-    Route::get('/kategori/data', [KategoriController::class,'data'])->name('kategori.data');
-    Route::resource('/kategori', KategoriController::class);
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 });
 
 Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::resource('penjualan', PenjualanController::class)->only('index', 'create', 'store', 'show');
+
+    Route::middleware('can:admin')->group(function () {
+        Route::delete('/penjualan/{id}', [PenjualanController::class, 'destroy'])->name('penjualan.destroy');
+        Route::delete('/pembelian/{id}', [PembelianController::class, 'destroy'])->name('pembelian.destroy');
+        Route::resource('pembelian', PembelianController::class)->only('index', 'create', 'store', 'show');
+        Route::resources([
+            'kategori' => KategoriController::class,
+            'produk' => ProdukController::class,
+            'member' => MemberController::class,
+            'supplier' => SupplierController::class,
+            'pengeluaran' => PengeluaranController::class,
+            'user' => UserController::class,
+        ], ['except' => ['create', 'show', 'edit']]);
+        Route::get('/laporan', LaporanController::class)->name('laporan');
+        Route::get('/pengaturan', [SettingController::class, 'edit'])->name('setting.edit');
+        Route::patch('/pengaturan', [SettingController::class, 'update'])->name('setting.update');
+    });
 });
-
-
-
-require __DIR__.'/auth.php';

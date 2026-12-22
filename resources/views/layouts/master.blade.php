@@ -1,120 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <title>{{ config('app.name' )}} | @yield('title') </title>
-  <!-- Tell the browser to be responsive to screen width -->
-  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-  <!-- Bootstrap 3.3.7 -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\bootstrap\dist\css\bootstrap.min.css') }}">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\font-awesome\css\font-awesome.min.css') }}">
-  <!-- Ionicons -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\Ionicons\css\ionicons.min.css') }}">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\dist\css\AdminLTE.css') }}">
-  <!-- AdminLTE Skins. Choose a skin from the css/skins
-       folder instead of downloading all of them to reduce the load. -->
-  <!-- <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\dist\css\skins\_all-skins.css') }}"> -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\dist\css\skins\_all-skins.css') }}">
-  <!-- Morris chart -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\morris.js\morris.css') }}">
-  <!-- jvectormap -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\jvectormap\jquery-jvectormap.css') }}">
-  <!-- Date Picker -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\bootstrap-datepicker\dist\css\bootstrap-datepicker.min.css') }}">
-  <!-- Daterange picker -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\bootstrap-daterangepicker\daterangepicker.css') }}">
-  <!-- bootstrap wysihtml5 - text editor -->
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\plugins\bootstrap-wysihtml5\bootstrap3-wysihtml5.all.min.js') }}">
-
-  <link rel="stylesheet" href="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\datatables.net-bs\css\dataTables.bootstrap.min.css') }}">
-  <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-  <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-  <!--[if lt IE 9]>
-  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-  <![endif]-->
-
-  <!-- Google Font -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') | {{ $toko->nama_perusahaan }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="hold-transition skin-blue sidebar-mini">
-<div class="wrapper">
+<body x-data="{ menu: false }">
+    @include('layouts.sidebar')
 
-  @includeIf('layouts.header')
+    <div class="lg:pl-60 print:pl-0">
+        <header class="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background px-4 lg:px-6 print:hidden">
+            <button class="btn-icon lg:hidden" type="button" @click="menu = true" aria-label="Buka menu"><x-ikon nama="menu" /></button>
+            <h1 class="truncate text-base font-semibold">@yield('title')</h1>
+            <div class="ml-auto flex gap-2">@yield('aksi')</div>
+        </header>
 
-  @includeIf('layouts.sidebar')
+        <main class="space-y-4 p-4 lg:p-6 print:p-0">
+            @foreach (['sukses' => 'circle-check', 'gagal' => 'triangle-alert'] as $jenis => $ikon)
+                @if (session($jenis))
+                    <div role="status" @class(['flex items-center gap-2 rounded-lg border px-4 py-3 print:hidden', 'border-primary/30 bg-primary/5 text-primary' => $jenis === 'sukses', 'border-destructive/30 bg-destructive/5 text-destructive' => $jenis === 'gagal'])>
+                        <x-ikon :nama="$ikon" /> {{ session($jenis) }}
+                    </div>
+                @endif
+            @endforeach
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <h1>
-        @yield('title')
-      </h1>
-      <ol class="breadcrumb">
-        @section('breadcrumb')
-          <li><a href="{{ url('/') }}"><i class="fa fa-dashboard"></i> Beranda</a></li>
-        @show
-      </ol>
-    </section>
+            @yield('content')
+        </main>
+    </div>
 
-    <!-- Main content -->
-    <section class="content">
-      
-      @yield('content')
-
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
-  
-  @includeIf('layouts.footer')
-
-  <!-- jQuery 3 -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\jquery\dist\jquery.min.js') }}"></script>
-  <!-- jQuery UI 1.11.4 -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\jquery-ui\jquery-ui.min.js') }}"></script>
-  <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
-  <script>
-    $.widget.bridge('uibutton', $.ui.button);
-  </script>
-  <!-- Bootstrap 3.3.7 -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\bootstrap\dist\js\bootstrap.min.js') }}"></script>
-  <!-- Morris.js charts -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\raphael\raphael.min.js') }}"></script>
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\morris.js\morris.min.js') }}"></script>
-  <!-- Sparkline -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\jquery-sparkline\dist\jquery.sparkline.min.js') }}"></script>
-  <!-- jvectormap -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\plugins\jvectormap\jquery-jvectormap-1.2.2.min.js') }}"></script>
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\plugins\jvectormap\jquery-jvectormap-world-mill-en.js')}}"></script>
-  <!-- jQuery Knob Chart -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\jquery-knob\dist\jquery.knob.min.js') }}"></script>
-  <!-- daterangepicker -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\moment\min\moment.min.js') }}"></script>
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\bootstrap-daterangepicker\daterangepicker.js') }}"></script>
-  <!-- datepicker -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\bootstrap-datepicker\dist\js\bootstrap-datepicker.min.js') }}"></script>
-  <!-- Bootstrap WYSIHTML5 -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\plugins\bootstrap-wysihtml5\bootstrap3-wysihtml5.all.min.js') }}"></script>
-  <!-- Slimscroll -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\jquery-slimscroll\jquery.slimscroll.min.js') }}"></script>
-  <!-- FastClick -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\fastclick\lib\fastclick.js') }}"></script>
-  <!-- AdminLTE App -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\dist\js\adminlte.min.js') }}"></script>
-  <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\dist\js\pages\dashboard.js') }}"></script>
-  <!-- AdminLTE for demo purposes -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\dist\js\demo.js') }}"></script>
-  <!-- Data Tables -->
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\datatables.net\js\jquery.dataTables.min.js') }}"></script>
-  <script src="{{ asset ('AdminLTE-2\AdminLTE-2\bower_components\datatables.net-bs\js\dataTables.bootstrap.min.js') }}"></script>
-
-  @stack('scripts')
-
+    <dialog class="dialog max-w-md" id="konfirmasi" aria-labelledby="judul-konfirmasi">
+        <h2 class="text-lg font-semibold" id="judul-konfirmasi">Anda yakin?</h2>
+        <p class="mt-2 text-muted-foreground"></p>
+        <form class="mt-6 flex justify-end gap-2" method="dialog">
+            <button class="btn-outline" value="">Batal</button>
+            <button class="btn-destructive" value="ya">Ya, lanjutkan</button>
+        </form>
+    </dialog>
 </body>
 </html>

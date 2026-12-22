@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists("detail_pembelian");
+        Schema::dropIfExists('detail_pembelian');
     }
 };

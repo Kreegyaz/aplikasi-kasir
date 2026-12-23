@@ -61,6 +61,9 @@ class PembelianController extends Controller
                 throw ValidationException::withMessages(['items' => 'Total pembelian terlalu besar.']);
             }
 
+            // Dikunci sebelum detail disimpan supaya transaksi bersamaan tidak deadlock.
+            Produk::whereKey($detail->pluck('id_produk'))->orderBy('id_produk')->lockForUpdate()->get();
+
             $pembelian = Pembelian::create([
                 'id_supplier' => $data['id_supplier'],
                 'tanggal' => $data['tanggal'],

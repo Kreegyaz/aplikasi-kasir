@@ -22,7 +22,8 @@ beforeEach(function () {
 });
 
 test('penjualan eceran mengurangi stok dan menghitung diskon', function () {
-    ($this->jual)(2.5, 100000, 20)->assertSessionHasNoErrors()->assertRedirect('/penjualan/'.Penjualan::max('id_penjualan'));
+    ($this->jual)(2.5, 100000, 20)->assertSessionHasNoErrors()->assertRedirect('/penjualan/'.Penjualan::max('id_penjualan'))
+        ->assertSessionHas('sukses', 'Transaksi tersimpan. Kembalian Rp 91.000.');
 
     // 5000 x 2,5 = 12.500, diskon produk 10% = 11.250, diskon nota 20% = 9.000
     expect(Penjualan::first())->total_harga->toEqual(11250)->bayar->toEqual(9000);

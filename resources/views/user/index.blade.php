@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="space-y-4" x-data="crud('{{ route('user.index') }}', { name: '', email: '', level: '0' }, @js($errors->any() ? old() : null))">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <p class="text-muted-foreground">Kasir hanya bisa membuka halaman kasir dan riwayat transaksi.</p>
             <button class="btn-primary ml-auto" type="button" @click="buka()"><x-ikon nama="plus" /> Tambah</button>
         </div>
@@ -16,7 +16,7 @@
                         <th>Nama</th>
                         <th>Email</th>
                         <th>Peran</th>
-                        <th class="w-24"><span class="sr-only">Aksi</span></th>
+                        <th class="w-60"><span class="sr-only">Aksi</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -26,8 +26,8 @@
                             <td>{{ $item->email }}</td>
                             <td><span class="badge">{{ $item->level === App\Models\User::ADMIN ? 'Admin' : 'Kasir' }}</span></td>
                             <td>
-                                <div class="flex justify-end gap-1">
-                                    <button class="btn-icon" type="button" @click="buka(@js($item->only(['name', 'email', 'level'])), {{ $item->getKey() }})" aria-label="Ubah" title="Ubah"><x-ikon nama="pencil" /></button>
+                                <div class="flex justify-end gap-3">
+                                    <button class="btn-outline" type="button" @click="buka(@js($item->only(['name', 'email', 'level'])), {{ $item->getKey() }})" ><x-ikon nama="pencil" /> Ubah</button>
                                     <x-hapus :url="route('user.destroy', $item)" :pesan="'Akun '.$item->name.' akan dihapus.'" />
                                 </div>
                             </td>

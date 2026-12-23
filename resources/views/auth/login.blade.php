@@ -19,7 +19,7 @@
             <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
             @error('password')<p class="text-xs text-destructive">{{ $message }}</p>@enderror
         </div>
-        <label class="flex items-center gap-2"><input class="size-4 accent-primary" type="checkbox" name="remember"> Ingat saya</label>
+        <label class="flex min-h-12 items-center gap-3"><input class="size-6 accent-primary" type="checkbox" name="remember"> Ingat saya</label>
         <button class="btn-primary w-full">Masuk</button>
     </form>
 @endsection

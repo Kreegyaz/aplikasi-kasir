@@ -7,7 +7,7 @@ Aplikasi kasir, stok, dan keuangan untuk toko pakan ternak. Dibuat dengan Larave
 - **Kasir:** cari produk, jual eceran (misalnya 0,5 kg), diskon, hitung kembalian, cetak nota 80 mm.
 - **Stok:** berkurang saat penjualan, bertambah saat pembelian, dengan peringatan stok menipis.
 - **Keuangan:** pengeluaran, laba bersih harian, belanja stok, dan produk terlaris per periode.
-- **Data toko:** kategori, supplier, member, pengguna, dan identitas toko.
+- **Data toko:** kategori, pemasok, pelanggan, pengguna, dan identitas toko.
 - **Hak akses:** admin membuka semua menu, kasir hanya halaman kasir dan riwayat transaksi.
 
 ## Instalasi
@@ -29,6 +29,8 @@ php artisan migrate
 php artisan buat:admin
 php artisan serve
 ```
+
+Aktifkan OPcache di `php.ini` (`zend_extension=opcache` dan `opcache.enable=1`); tanpa itu halaman terbuka 3-10 kali lebih lambat.
 
 Buka http://localhost:8000. Akun kasir dibuat dari menu Pengguna.
 

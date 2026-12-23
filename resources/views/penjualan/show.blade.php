@@ -7,7 +7,7 @@
         <form method="post" action="{{ route('penjualan.destroy', $penjualan) }}" data-konfirmasi="Transaksi #{{ $penjualan->id_penjualan }} akan dihapus dan stok barangnya dikembalikan.">
             @csrf
             @method('delete')
-            <button class="btn-outline text-destructive">Batalkan</button>
+            <button class="btn-outline mr-4 text-destructive">Batalkan</button>
         </form>
     @endcan
     <button class="btn-outline" type="button" onclick="print()"><x-ikon nama="printer" /> Cetak</button>
@@ -16,9 +16,9 @@
 
 @section('content')
     {{-- Lebar cetak 72mm: area cetak printer struk 80mm. --}}
-    <article class="card mx-auto max-w-sm p-6 print:mx-0 print:w-[72mm] print:border-0 print:p-2 print:text-xs print:shadow-none">
+    <article class="card mx-auto max-w-md p-6 print:mx-0 print:w-[72mm] print:border-0 print:p-2 print:text-[12px] print:leading-4 print:shadow-none">
         <header class="border-b border-dashed pb-4 text-center">
-            <h2 class="text-base font-semibold">{{ $toko->nama_perusahaan }}</h2>
+            <h2 class="text-base font-semibold print:text-[16px] print:leading-6">{{ $toko->nama_perusahaan }}</h2>
             <p class="text-muted-foreground print:text-foreground">{{ $toko->alamat }}</p>
             <p class="text-muted-foreground print:text-foreground">{{ $toko->telepon }}</p>
         </header>
@@ -44,9 +44,9 @@
                 <dt>Subtotal</dt><dd>{{ format_rupiah($penjualan->total_harga) }}</dd>
                 <dt>Diskon {{ $penjualan->diskon }}%</dt><dd>{{ format_rupiah($penjualan->bayar - $penjualan->total_harga) }}</dd>
             @endif
-            <dt class="text-base font-semibold">Total</dt><dd class="text-base font-semibold">{{ format_rupiah($penjualan->bayar) }}</dd>
+            <dt class="text-base font-semibold print:text-[16px]">Total</dt><dd class="text-base font-semibold print:text-[16px]">{{ format_rupiah($penjualan->bayar) }}</dd>
             <dt>Diterima</dt><dd>{{ format_rupiah($penjualan->diterima) }}</dd>
-            <dt>Kembalian</dt><dd>{{ format_rupiah($penjualan->diterima - $penjualan->bayar) }}</dd>
+            <dt class="text-lg font-semibold print:text-[14px]">Kembalian</dt><dd class="text-lg font-semibold print:text-[14px]">{{ format_rupiah($penjualan->diterima - $penjualan->bayar) }}</dd>
         </dl>
         <p class="pt-5 text-center">Terima kasih</p>
     </article>

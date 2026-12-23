@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="space-y-4" x-data="crud('{{ route('kategori.index') }}', { nama_kategori: '' }, @js($errors->any() ? old() : null))">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <x-cari />
             <button class="btn-primary ml-auto" type="button" @click="buka()"><x-ikon nama="plus" /> Tambah</button>
         </div>
@@ -15,7 +15,7 @@
                     <tr>
                         <th>Kategori</th>
                         <th class="angka">Jumlah produk</th>
-                        <th class="w-24"><span class="sr-only">Aksi</span></th>
+                        <th class="w-60"><span class="sr-only">Aksi</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -24,8 +24,8 @@
                             <td class="font-medium">{{ $item->nama_kategori }}</td>
                             <td class="angka">{{ $item->produk_count }}</td>
                             <td>
-                                <div class="flex justify-end gap-1">
-                                    <button class="btn-icon" type="button" @click="buka(@js($item->only(['nama_kategori'])), {{ $item->getKey() }})" aria-label="Ubah" title="Ubah"><x-ikon nama="pencil" /></button>
+                                <div class="flex justify-end gap-3">
+                                    <button class="btn-outline" type="button" @click="buka(@js($item->only(['nama_kategori'])), {{ $item->getKey() }})" ><x-ikon nama="pencil" /> Ubah</button>
                                     <x-hapus :url="route('kategori.destroy', $item)" :pesan="'Kategori '.$item->nama_kategori.' akan dihapus.'" />
                                 </div>
                             </td>

@@ -102,7 +102,7 @@ class PenjualanController extends Controller
             return $penjualan;
         });
 
-        return redirect()->route('penjualan.show', $penjualan)->with('sukses', 'Transaksi tersimpan.');
+        return redirect()->route('penjualan.show', $penjualan)->with('sukses', 'Transaksi tersimpan. Kembalian '.format_rupiah($penjualan->diterima - $penjualan->bayar).'.');
     }
 
     public function show(Penjualan $penjualan)

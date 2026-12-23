@@ -13,17 +13,17 @@
         --primary: 142 72% 29%;
         --primary-foreground: 138 76% 97%;
         --muted: 240 5% 96%;
-        --muted-foreground: 240 4% 44%;
+        --muted-foreground: 240 5% 34%;
         --accent: 240 5% 96%;
         --destructive: 0 72% 46%;
         --border: 240 6% 90%;
-        --input: 240 6% 87%;
+        --input: 240 5% 56%;
         --ring: 142 72% 29%;
         --sidebar: 0 0% 98%;
     }
 
     body {
-        @apply bg-background text-sm text-foreground antialiased;
+        @apply bg-background text-sm text-foreground antialiased print:text-[14px] print:leading-5;
     }
 
     :focus-visible {
@@ -37,7 +37,7 @@
 
 @layer components {
     .btn {
-        @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-medium shadow-sm transition-colors disabled:pointer-events-none disabled:opacity-50;
+        @apply inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-medium shadow-sm transition-colors disabled:pointer-events-none disabled:opacity-50;
     }
 
     .btn-primary {
@@ -45,7 +45,7 @@
     }
 
     .btn-outline {
-        @apply btn border bg-background hover:bg-accent;
+        @apply btn border border-input bg-background hover:bg-accent;
     }
 
     .btn-destructive {
@@ -53,7 +53,7 @@
     }
 
     .btn-icon {
-        @apply inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40;
+        @apply inline-flex size-12 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40;
     }
 
     .card {
@@ -61,11 +61,11 @@
     }
 
     .label {
-        @apply text-sm font-medium leading-none;
+        @apply block text-sm font-medium leading-tight;
     }
 
     .input {
-        @apply h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground disabled:opacity-50;
+        @apply h-12 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground disabled:opacity-50;
     }
 
     textarea.input {
@@ -77,15 +77,15 @@
     }
 
     .table {
-        @apply w-full text-sm;
+        @apply w-full text-sm print:text-[12px] print:leading-4;
     }
 
     .table th {
-        @apply h-10 whitespace-nowrap border-b px-4 text-left font-medium text-muted-foreground;
+        @apply h-12 whitespace-nowrap border-b px-4 print:h-8 print:px-2 text-left font-medium text-muted-foreground;
     }
 
     .table td {
-        @apply border-b px-4 py-2.5;
+        @apply border-b px-4 py-2.5 print:px-2 print:py-1;
     }
 
     .table tbody tr {

@@ -24,14 +24,14 @@ class MemberController extends Controller
             $member->update(['kode_member' => 'M'.str_pad($member->id_member, 5, '0', STR_PAD_LEFT)]);
         });
 
-        return back()->with('sukses', 'Member berhasil ditambahkan.');
+        return back()->with('sukses', 'Pelanggan berhasil ditambahkan.');
     }
 
     public function update(Request $request, Member $member)
     {
         $member->update($this->validasi($request));
 
-        return back()->with('sukses', 'Member berhasil diperbarui.');
+        return back()->with('sukses', 'Pelanggan berhasil diperbarui.');
     }
 
     public function destroy(Member $member)

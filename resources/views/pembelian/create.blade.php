@@ -3,7 +3,7 @@
 @section('title', 'Pembelian Baru')
 
 @section('content')
-    <form class="max-w-4xl space-y-4" method="post" action="{{ route('pembelian.store') }}" @submit="mengirim = true"
+    <form class="max-w-5xl space-y-4" method="post" action="{{ route('pembelian.store') }}" @submit="mengirim = true"
         x-data="keranjang({ produk: @js($produk), batasiStok: false, lama: @js(old('items')), diskon: @js((int) old('diskon')) })">
         @csrf
         @if ($errors->any())
@@ -11,9 +11,9 @@
         @endif
         <div class="card grid gap-4 p-4 sm:grid-cols-3">
             <div class="space-y-2">
-                <label class="label" for="id_supplier">Supplier</label>
+                <label class="label" for="id_supplier">Pemasok</label>
                 <select class="input" id="id_supplier" name="id_supplier" required>
-                    <option value="">Pilih supplier</option>
+                    <option value="">Pilih pemasok</option>
                     @foreach ($supplier as $id => $nama)
                         <option value="{{ $id }}" @selected(old('id_supplier') == $id)>{{ $nama }}</option>
                     @endforeach
@@ -39,10 +39,10 @@
                 <thead>
                     <tr>
                         <th>Produk</th>
-                        <th class="w-40">Harga beli</th>
+                        <th class="w-52">Harga beli</th>
                         <th class="w-36">Jumlah</th>
                         <th class="angka">Subtotal</th>
-                        <th class="w-12"><span class="sr-only">Aksi</span></th>
+                        <th class="w-16"><span class="sr-only">Aksi</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -53,7 +53,7 @@
                                 <span class="font-medium" x-text="item.nama"></span>
                                 <span class="block text-xs text-muted-foreground" x-text="`Stok ${item.stok.toLocaleString('id-ID')} ${item.satuan}`"></span>
                             </td>
-                            <td><input class="input" type="number" min="0" required :name="`items[${i}][harga]`" x-model="item.harga" :aria-label="`Harga beli ${item.nama}`"></td>
+                            <td><input class="input tabular-nums" type="text" inputmode="numeric" autocomplete="off" required x-uang="item.harga" :aria-label="`Harga beli ${item.nama}`"><input type="hidden" :name="`items[${i}][harga]`" :value="item.harga"></td>
                             <td><input class="input" type="number" step="0.01" min="0.01" required :name="`items[${i}][jumlah]`" x-model="item.jumlah" :aria-label="`Jumlah ${item.nama}`"></td>
                             <td class="angka font-medium" x-text="rupiah(subtotal(item))"></td>
                             <td><button class="btn-icon" type="button" @click="items.splice(i, 1)" :aria-label="`Hapus ${item.nama}`"><x-ikon nama="x" /></button></td>
@@ -71,7 +71,7 @@
             </div>
             <div class="flex items-center gap-4">
                 <p class="text-right"><span class="block text-muted-foreground">Total bayar</span><span class="text-2xl font-semibold tabular-nums" x-text="rupiah(bayar)"></span></p>
-                <button class="btn-primary h-10" :disabled="! items.length || mengirim">Simpan pembelian</button>
+                <button class="btn-primary" :disabled="! items.length || mengirim">Simpan pembelian</button>
             </div>
         </div>
     </form>

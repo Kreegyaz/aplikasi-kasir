@@ -11,6 +11,16 @@ export default {
             fontFamily: {
                 sans: ['Geist Variable', ...defaultTheme.fontFamily.sans],
             },
+            // Lebih besar dari bawaan Tailwind supaya nyaman dibaca; paling kecil 16px.
+            fontSize: {
+                xs: ['1rem', '1.375rem'],
+                sm: ['1.125rem', '1.625rem'],
+                base: ['1.25rem', '1.75rem'],
+                lg: ['1.375rem', '1.875rem'],
+                xl: ['1.5rem', '2rem'],
+                '2xl': ['1.75rem', '2.25rem'],
+                '3xl': ['2.125rem', '2.5rem'],
+            },
             colors: {
                 background: warna('background'),
                 foreground: warna('foreground'),

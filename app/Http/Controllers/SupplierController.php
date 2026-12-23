@@ -19,14 +19,14 @@ class SupplierController extends Controller
     {
         Supplier::create($this->validasi($request));
 
-        return back()->with('sukses', 'Supplier berhasil ditambahkan.');
+        return back()->with('sukses', 'Pemasok berhasil ditambahkan.');
     }
 
     public function update(Request $request, Supplier $supplier)
     {
         $supplier->update($this->validasi($request));
 
-        return back()->with('sukses', 'Supplier berhasil diperbarui.');
+        return back()->with('sukses', 'Pemasok berhasil diperbarui.');
     }
 
     public function destroy(Supplier $supplier)

@@ -8,6 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Produk extends Model
 {
+    use Dicatat;
+
+    private const JENIS = 'Produk';
+
     protected $table = 'produk';
 
     protected $primaryKey = 'id_produk';

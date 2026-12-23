@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pembelian;
 use App\Models\Produk;
+use App\Models\Riwayat;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -103,7 +104,13 @@ class PembelianController extends Controller
                 return $kurang;
             }
 
-            $produk->each(fn ($p) => $p->decrement('stok', $detail[$p->id_produk]->jumlah));
+            $produk->each(fn ($p) => Produk::whereKey($p->id_produk)->decrement('stok', $detail[$p->id_produk]->jumlah));
+            Riwayat::catat('batal', "Pembelian #$id", [
+                'Tanggal beli' => [tanggal_indonesia($pembelian->tanggal), null],
+                'Pemasok' => [$pembelian->supplier->nama, null],
+                'Barang' => [$this->ringkas($pembelian->detail()->with('produk')->get()), null],
+                'Total' => [format_rupiah($pembelian->bayar), null],
+            ]);
             $pembelian->delete();
         });
 

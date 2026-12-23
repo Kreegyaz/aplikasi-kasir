@@ -10,6 +10,7 @@ use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RiwayatController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
@@ -42,6 +43,7 @@ Route::middleware('auth')->group(function () {
             'user' => UserController::class,
         ], ['except' => ['create', 'show', 'edit']]);
         Route::get('/laporan', LaporanController::class)->name('laporan');
+        Route::get('/riwayat', RiwayatController::class)->name('riwayat');
         Route::get('/pengaturan', [SettingController::class, 'edit'])->name('setting.edit');
         Route::patch('/pengaturan', [SettingController::class, 'update'])->name('setting.update');
     });

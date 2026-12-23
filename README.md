@@ -8,6 +8,7 @@ Aplikasi kasir, stok, dan keuangan untuk toko pakan ternak. Dibuat dengan Larave
 - **Stok:** berkurang saat penjualan, bertambah saat pembelian, dengan peringatan stok menipis.
 - **Keuangan:** pengeluaran, laba bersih harian, belanja stok, dan produk terlaris per periode.
 - **Data toko:** kategori, pemasok, pelanggan, pengguna, dan identitas toko.
+- **Riwayat perubahan:** siapa menambah, mengubah, menghapus, atau membatalkan data, lengkap dengan nilai lamanya.
 - **Hak akses:** admin membuka semua menu, kasir hanya halaman kasir dan riwayat transaksi.
 
 ## Instalasi

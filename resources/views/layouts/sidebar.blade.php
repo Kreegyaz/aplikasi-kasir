@@ -14,6 +14,7 @@
         ['supplier.index', 'Pemasok', 'truck', true],
         ['member.index', 'Pelanggan', 'users', true],
         ['user.index', 'Pengguna', 'user-cog', true],
+        ['riwayat', 'Riwayat Perubahan', 'history', true],
         ['setting.edit', 'Pengaturan', 'settings', true],
     ];
     $rute = request()->route()?->getName();

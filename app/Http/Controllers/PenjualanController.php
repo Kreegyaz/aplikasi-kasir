@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Member;
 use App\Models\Penjualan;
 use App\Models\Produk;
+use App\Models\Riwayat;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -97,7 +98,7 @@ class PenjualanController extends Controller
                 'diterima' => $data['diterima'],
             ]);
             $penjualan->detail()->createMany($detail);
-            $produk->each(fn (Produk $p) => $p->decrement('stok', (float) $jumlah[$p->id_produk]));
+            $produk->each(fn (Produk $p) => Produk::whereKey($p->id_produk)->decrement('stok', (float) $jumlah[$p->id_produk]));
 
             return $penjualan;
         });
@@ -119,6 +120,13 @@ class PenjualanController extends Controller
             foreach ($penjualan->detail()->orderBy('id_produk')->get() as $detail) {
                 Produk::whereKey($detail->id_produk)->increment('stok', $detail->jumlah);
             }
+            Riwayat::catat('batal', "Penjualan #$id", [
+                'Waktu jual' => [tanggal_indonesia($penjualan->created_at, 'd M Y, H:i'), null],
+                'Kasir' => [$penjualan->user->name, null],
+                'Pembeli' => [$penjualan->member->nama ?? 'Umum', null],
+                'Barang' => [$this->ringkas($penjualan->detail()->with('produk')->get()), null],
+                'Total' => [format_rupiah($penjualan->bayar), null],
+            ]);
             $penjualan->delete();
         });
 

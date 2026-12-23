@@ -22,7 +22,7 @@ test('semua halaman admin bisa dibuka', function () {
     $this->seed(DatabaseSeeder::class);
     $this->actingAs(User::firstWhere('level', User::ADMIN));
 
-    foreach (['/dashboard', '/penjualan', '/penjualan/create', '/penjualan/1', '/produk', '/produk?menipis=1&cari=nila', '/kategori', '/pembelian', '/pembelian/create', '/supplier', '/pengeluaran', '/laporan', '/member', '/user', '/pengaturan', '/profile'] as $url) {
+    foreach (['/dashboard', '/penjualan', '/penjualan/create', '/penjualan/1', '/produk', '/produk?menipis=1&cari=nila', '/kategori', '/pembelian', '/pembelian/create', '/supplier', '/pengeluaran', '/laporan', '/member', '/user', '/riwayat', '/pengaturan', '/profile'] as $url) {
         expect($this->get($url)->status())->toBe(200, $url);
     }
 });
@@ -33,7 +33,7 @@ test('kasir hanya bisa membuka kasir dan riwayat', function () {
     $this->get('/dashboard')->assertRedirect('/penjualan/create');
     $this->get('/penjualan/create')->assertOk()->assertDontSee('Laporan');
     $this->get('/penjualan')->assertOk();
-    foreach (['/produk', '/laporan', '/user', '/pembelian', '/pengaturan'] as $url) {
+    foreach (['/produk', '/laporan', '/user', '/pembelian', '/riwayat', '/pengaturan'] as $url) {
         $this->get($url)->assertForbidden();
     }
     $this->delete('/penjualan/1')->assertForbidden();

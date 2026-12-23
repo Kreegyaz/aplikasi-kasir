@@ -9,7 +9,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory;
+    use Dicatat, HasFactory;
+
+    private const JENIS = 'Pengguna';
 
     public const KASIR = 0;
 

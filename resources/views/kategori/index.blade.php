@@ -1,62 +1,45 @@
 @extends('layouts.master')
 
-@section('title')
-    Kategori
-@endsection
-
-@section('breadcrumb')
-@parent
-    <li class="active">Kategori</li>
-@endsection
+@section('title', 'Kategori')
 
 @section('content')
-    <div class="row">
-        <div class="col-md-12">
-            <div class="box">
-                <div class="box-header with-border">
-                    <button onclick="addForm()" class="btn btn-success btn-s btn-flat"><i class="fa fa-plus-circle"></i>Simpan</button>
-                </div>
-                <div class="box-body">
-                    <table class="table table-stiped tabel-bordered">
-                        <thead>
-                            <th width="5%">No.</th>
-                            <th>Kategori</th>
-                            <th width="15%"><i class="fa fa-cog"></i></th>
-                        </thead>
-                    </table>
-                </div>
-            </div>
+    <div class="space-y-4" x-data="crud('{{ route('kategori.index') }}', { nama_kategori: '' }, @js($errors->any() ? old() : null))">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <x-cari />
+            <button class="btn-primary ml-auto" type="button" @click="buka()"><x-ikon nama="plus" /> Tambah</button>
         </div>
+
+        <div class="card overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th class="angka">Jumlah produk</th>
+                        <th class="w-24"><span class="sr-only">Aksi</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($kategori as $item)
+                        <tr>
+                            <td class="font-medium">{{ $item->nama_kategori }}</td>
+                            <td class="angka">{{ $item->produk_count }}</td>
+                            <td>
+                                <div class="flex justify-end gap-1">
+                                    <button class="btn-icon" type="button" @click="buka(@js($item->only(['nama_kategori'])), {{ $item->getKey() }})" aria-label="Ubah" title="Ubah"><x-ikon nama="pencil" /></button>
+                                    <x-hapus :url="route('kategori.destroy', $item)" :pesan="'Kategori '.$item->nama_kategori.' akan dihapus.'" />
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <x-kosong kolom="3" />
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        {{ $kategori->links() }}
+
+        <x-dialog-form judul="Kategori">
+            <x-field class="sm:col-span-2" name="nama_kategori" label="Nama kategori" required maxlength="255" />
+        </x-dialog-form>
     </div>
-
-@includeIf('kategori.form')
 @endsection
-
-@push ('scripts')
-<script>
-    let table;
-
-    $(function () {
-        table = $('.table').DataTable({
-            processing: true,
-            autoWidth: false,
-            // ajax: {
-            //     url: '{{ route('kategori.data') }}',
-            // }
-        });
-
-
-        
-    });
-
-    function addForm() {
-        $('#modal-form').modal('show');
-        $('#modal-form.modal-title').text('Tambah Kategori');
-
-        $('#modal-form form')[0].reset();
-        $('#modal-form [name=_method]').val('post');
-        $('modal-form [name=nama_kategori]').focus();
-
-    }
-</script>
-@endpush

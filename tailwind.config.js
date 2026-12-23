@@ -1,23 +1,31 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
-import forms from '@tailwindcss/forms';
-import typography from '@tailwindcss/typography';
+
+const warna = (nama) => `hsl(var(--${nama}) / <alpha-value>)`;
 
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: [
-        './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
-        './vendor/laravel/jetstream/**/*.blade.php',
-        './storage/framework/views/*.php',
-        './resources/views/**/*.blade.php',
-    ],
+    content: ['./resources/views/**/*.blade.php', './resources/js/**/*.js'],
 
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Geist Variable', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                background: warna('background'),
+                foreground: warna('foreground'),
+                card: warna('card'),
+                primary: { DEFAULT: warna('primary'), foreground: warna('primary-foreground') },
+                muted: { DEFAULT: warna('muted'), foreground: warna('muted-foreground') },
+                accent: warna('accent'),
+                destructive: warna('destructive'),
+                border: warna('border'),
+                input: warna('input'),
+                ring: warna('ring'),
+                sidebar: warna('sidebar'),
+            },
+            borderColor: { DEFAULT: warna('border') },
+            borderRadius: { lg: '0.625rem', xl: '0.875rem' },
         },
     },
-
-    plugins: [forms, typography],
 };

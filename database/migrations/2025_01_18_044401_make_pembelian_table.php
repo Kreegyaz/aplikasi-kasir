@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pembelian', function (Blueprint $table) {
-            $table->increments("id_pembelian");
+            $table->increments('id_pembelian');
             $table->integer('id_supplier');
             $table->integer('total_item');
             $table->integer('total_harga');

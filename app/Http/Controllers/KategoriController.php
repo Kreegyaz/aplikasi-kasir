@@ -2,64 +2,43 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Kategori;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class KategoriController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        return view('kategori.index');
+        return view('kategori.index', [
+            'kategori' => Kategori::where('nama_kategori', 'like', '%'.$request->string('cari').'%')
+                ->withCount('produk')->orderBy('nama_kategori')->paginate(15)->withQueryString(),
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        Kategori::create($this->validasi($request));
+
+        return back()->with('sukses', 'Kategori berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function update(Request $request, Kategori $kategori)
     {
-        //
+        $kategori->update($this->validasi($request));
+
+        return back()->with('sukses', 'Kategori berhasil diperbarui.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function destroy(Kategori $kategori)
     {
-        //
+        return $this->hapus($kategori, 'Kategori');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    private function validasi(Request $request): array
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return $request->validate([
+            'nama_kategori' => ['required', 'string', 'max:255', Rule::unique('kategori')->ignore($request->route('kategori'))],
+        ]);
     }
 }

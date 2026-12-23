@@ -1,7 +1,106 @@
+@import '@fontsource-variable/geist';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-[x-cloak] {
-    display: none;
+/* Token warna mengikuti konvensi shadcn/ui. */
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 240 10% 4%;
+        --card: 0 0% 100%;
+        --primary: 142 72% 29%;
+        --primary-foreground: 138 76% 97%;
+        --muted: 240 5% 96%;
+        --muted-foreground: 240 4% 44%;
+        --accent: 240 5% 96%;
+        --destructive: 0 72% 46%;
+        --border: 240 6% 90%;
+        --input: 240 6% 87%;
+        --ring: 142 72% 29%;
+        --sidebar: 0 0% 98%;
+    }
+
+    body {
+        @apply bg-background text-sm text-foreground antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-ring/50 ring-offset-1;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-medium shadow-sm transition-colors disabled:pointer-events-none disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary text-primary-foreground hover:bg-primary/90;
+    }
+
+    .btn-outline {
+        @apply btn border bg-background hover:bg-accent;
+    }
+
+    .btn-destructive {
+        @apply btn bg-destructive text-white hover:bg-destructive/90;
+    }
+
+    .btn-icon {
+        @apply inline-flex size-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-40;
+    }
+
+    .card {
+        @apply relative min-w-0 rounded-xl border bg-card shadow-sm;
+    }
+
+    .label {
+        @apply text-sm font-medium leading-none;
+    }
+
+    .input {
+        @apply h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground disabled:opacity-50;
+    }
+
+    textarea.input {
+        @apply h-auto py-2;
+    }
+
+    .badge {
+        @apply inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium;
+    }
+
+    .table {
+        @apply w-full text-sm;
+    }
+
+    .table th {
+        @apply h-10 whitespace-nowrap border-b px-4 text-left font-medium text-muted-foreground;
+    }
+
+    .table td {
+        @apply border-b px-4 py-2.5;
+    }
+
+    .table tbody tr {
+        @apply transition-colors hover:bg-muted/50;
+    }
+
+    .table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .table .angka {
+        @apply whitespace-nowrap text-right tabular-nums;
+    }
+
+    .dialog {
+        @apply m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl border bg-background p-6 text-foreground shadow-lg backdrop:bg-black/50;
+    }
 }
